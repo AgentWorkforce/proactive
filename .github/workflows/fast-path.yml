@@ -1,7 +1,6 @@
-# Fast path: check and package the proactive npm packages on Blacksmith
-# runners, outside the shared GitHub-hosted queue. Anyone with write access
-# (people or agents) may start it; nothing runs until Khaliq approves the
-# fast-path environment.
+# Fast path: check and package the proactive npm packages on GitHub-hosted
+# runners. Anyone with write access (people or agents) may start it; nothing
+# runs until Khaliq approves the fast-path environment.
 #
 # It runs the same checks as test.yml (plus build and typecheck), then packs
 # @agent-relay/events, @agent-relay/agent and @agent-relay/memory at
@@ -34,7 +33,7 @@ env:
 jobs:
   check:
     environment: fast-path
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     outputs:
       sha: ${{ steps.sha.outputs.sha }}
     steps:
@@ -53,7 +52,7 @@ jobs:
 
   pack:
     needs: check
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
